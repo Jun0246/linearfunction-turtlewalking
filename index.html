@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>거북이의 산책 · 일차함수 탐구</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" onload="window.onKatex&&window.onKatex()"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="./">🐢 <span>거북이의 산책</span></a><span class="chapter">수학 탐구실 <b>01</b> / 일차함수</span></header>
+  <main>
+    <section class="intro"><div class="eyebrow">움직임을 그래프로 번역하기</div><h1>거북이의 걸음에<br><span>일차함수</span>가 숨어 있어요.</h1><p>속도는 기울기로, 출발 위치는 y절편으로.<br>거북이를 움직이고 두 표현 사이의 연결을 발견해 보세요.</p></section>
+    <section class="workspace">
+      <aside class="controls card"><div class="section-label">01 <span>움직임 설정</span></div><h2>어떻게 걸어갈까요?</h2>
+        <div class="presets" id="presets"><span>탐구 상황 불러오기</span><button id="preset-slope" class="preset">같은 출발, 다른 속도</button><button id="preset-shift" class="preset">같은 속도, 다른 출발</button></div>
+        <div class="setting-field"><label for="speed">속도 <span class="unit">m/s</span></label><div class="number-row"><input id="speed" type="number" min="-5" max="5" step="1" value="1"><span>→ 기울기 a</span></div><input id="speed-range" aria-label="속도 조절" type="range" min="-5" max="5" step="1" value="1"><div class="range-label"><span>−5 · 왼쪽</span><span>오른쪽 · +5</span></div>
+        </div><div class="setting-field"><label for="start">초기 위치 <span class="unit">m</span></label><div class="number-row"><input id="start" type="number" min="-10" max="10" step="1" value="-3"><span>→ y절편 b</span></div><input id="start-range" aria-label="초기 위치 조절" type="range" min="-10" max="10" step="1" value="-3"><div class="range-label"><span>−10</span><span>+10</span></div>
+        </div><div class="setting-result"><div class="equation-box"><span>이 거북이의 위치를 나타내는 식</span><div id="equation"></div><small>x: 시간(s) &nbsp; y: 위치(m)</small></div>
+        <button id="add">＋ 거북이 추가 <span id="count">1 / 6</span></button><p class="control-note">추가하면 모두 0초부터 출발해요.</p></div>
+      </aside>
+      <div class="transport card"><div class="actions"><button id="play">▶ 함께 산책 시작</button><button id="reset" class="secondary" aria-label="시간 초기화">↺</button></div><strong id="time">0.0 s</strong><input id="time-range" aria-label="시간 탐색" type="range" min="0" max="10" step="0.01" value="0"><span>10초</span><span id="status" aria-live="polite">출발 준비</span></div>
+      <div class="visuals"><section class="card walk-card"><div class="panel-heading"><div class="section-label">02 <span>거북이들의 평행한 수직선</span></div><span class="legend">위치 단위: m</span></div><p class="panel-note">작은 원은 출발 위치예요. 눈금은 오른쪽 그래프의 y축과 같아요.</p><div id="tracks"></div></section>
+      <section class="card graph-card"><div class="panel-heading"><div class="section-label">03 <span>시간과 위치의 그래프</span></div><span class="legend">같은 색의 거북이를 찾아보세요</span></div><canvas id="graph" aria-label="거북이들의 시간과 위치 그래프"></canvas><div id="graph-legend"></div><p class="panel-note">점선: 전체 관계 · 진한 선: 지금까지의 움직임</p></section></div>
+    </section>
+    <section class="insights"><article><span class="insight-icon">↗</span><div><h3>속도 → 그래프의 방향과 기울어진 정도</h3><p id="slope-info"></p></div></article><article><span class="insight-icon">⇕</span><div><h3>출발 위치 → 평행이동</h3><p id="shift-info"></p></div></article><article class="challenge"><span class="insight-icon">?</span><div><h3>이렇게 탐구해 보세요</h3><p>탐구 A: 속도가 같은 거북이들은 서로 만날 수 있을까요? 그래프끼리는 어떤가요?<br>탐구 B: 더 빠른 거북이의 그래프는 어떻게 다른가요? 방향이 반대인 거북이는요?</p></div></article></section>
+    <footer>탐구 포인트 <span>기울기의 크기와 빠르기는 다릅니다. 빠르기는 기울기의 절댓값과 연결됩니다.</span></footer>
+  </main><script src="app.js"></script>
+</body>
+</html>
